@@ -1,0 +1,36 @@
+Sweeping min_cluster_size over 5..30 on all 14 datasets.
+Synthetic: mean over 10 seeds (data regenerated per seed).
+Real: HDBSCAN is deterministic on fixed data, so one fit per value.
+
+  [OK] D10: Ecoli loaded
+  [OK] D11: Dermatology loaded
+  [OK] D12: Pima Diabetes loaded
+  [OK] D13: Heart Disease loaded
+  [OK] D14: German Credit loaded
+dataset                          n    K  small   chosen    ARI     best    ARI   rank of chosen
+--------------------------------------------------------------------------------------------------------
+D1: Separated Gaussians        300    3    100       10  1.000        5  1.000    1 of 26
+D2: Unequal Density            500    2    100       10  0.004        5  0.798    6 of 26
+D3: Crescents                  400    2    200       10  0.989        6  0.996    5 of 26
+D4: UCI Wine                   178    3     48       10  0.233       12  0.273    9 of 26
+D5: Breast Cancer              569    2    212       20  0.000        5  0.119    3 of 26
+D6: Two Moons                  600    2    300       15  1.000        5  1.000    1 of 26
+D7: Concentric Circles         600    2    300       15  1.000        5  1.000    1 of 26
+D8: Anisotropic Blobs          600    3    200       15  0.768       11  0.791    7 of 26
+D9: Variable-Density Blobs     600    3    100       10  0.900       12  0.914   12 of 26
+D10: Ecoli                     336    8      2        8  0.038        9  0.398   22 of 26
+D11: Dermatology               358    6     20       10  0.241        6  0.472   17 of 26
+D12: Pima Diabetes             768    2    268       20  0.000        7  0.073    5 of 26
+D13: Heart Disease             296    2    136       10  0.000        7  0.077    6 of 26
+D14: German Credit            1000    2    300       15  0.003       16  0.006    3 of 26
+
+HDBSCAN mean ARI at the values the paper uses : 0.441
+HDBSCAN mean ARI under a per-dataset ARI oracle: 0.565
+Headroom the chosen values leave on the table  : 0.124 ARI
+Datasets where the chosen value is the best one: 3 of 14
+Median rank of the chosen value                : 5.5 of 26
+
+VERDICT: the values were not selected to maximise ARI. An oracle
+         tuning min_cluster_size per dataset on the labels beats
+         them by 0.124 mean ARI, so the reported comparison is not
+         one in which HDBSCAN was given its best case.

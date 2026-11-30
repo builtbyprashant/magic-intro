@@ -1,0 +1,31 @@
+==============================================================================
+establishes : convergence under 0.1 s across n=500-2000, d=10-30
+command     : python examples/deployment_envelope_timing.py
+commit      : 0d6ec6e   (0d6ec6e-dirty)
+captured    : 2026-09-08 14:26:44
+exit code   : 0
+==============================================================================
+
+warm process; one-time initialisation excluded, as in runtime_cpu.txt
+budget: 0.10 s per window, 10 seeds per configuration
+
+window                    mean s     max s     min s   iters  within budget
+----------------------------------------------------------------------------
+500 pts, 2-D               0.050     0.057     0.044     2.6  yes
+500 pts, 10-D              0.049     0.053     0.047     1.0  yes
+2000 pts, 10-D             0.058     0.063     0.052     1.0  yes
+2000 pts, 20-D             0.042     0.050     0.038     1.0  yes
+500 pts, 30-D              0.057     0.060     0.055     1.0  yes
+2000 pts, 30-D             0.051     0.058     0.046     1.0  yes
+
+worst case across the whole claimed envelope: 0.063 s
+within the paper's stated range (n 500-2000, d 10-30): worst 0.063 s
+
+RESULT: the claim holds. Worst point 0.063 s, 37% under the
+        stated budget. That is a real but not generous margin:
+        the claim is tied to the CPU named in the paper, and a
+        materially slower machine could breach it.
+
+Independently, the real datasets already reach d=34 (Dermatology,
+358x34) at 60.6 ms in runtime_vs_baselines.txt, which is
+consistent with the figures above.

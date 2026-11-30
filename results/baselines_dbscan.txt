@@ -1,0 +1,28 @@
+==============================================================================
+establishes : DBSCAN baseline under a stated heuristic
+command     : python examples/verify_paper_table.py
+commit      : af4a2c1   (af4a2c1)
+captured    : 2026-09-07 16:13:13
+exit code   : 0
+==============================================================================
+
+=== DBSCAN, heuristic eps = median 5-NN distance, min_samples = 5 ===
+  [OK] D10: Ecoli loaded
+  [OK] D11: Dermatology loaded
+  [OK] D12: Pima Diabetes loaded
+  [OK] D13: Heart Disease loaded
+  [OK] D14: German Credit loaded
+  D1: Separated Gaussians        +0.5228   (10/10 seeds produced >= 2 clusters)
+  D2: Unequal Density            +0.3461   (10/10 seeds produced >= 2 clusters)
+  D3: Crescents                  +0.1377   (10/10 seeds produced >= 2 clusters)
+  D6: Two Moons                  +0.0967   (10/10 seeds produced >= 2 clusters)
+  D7: Concentric Circles         +0.5369   (10/10 seeds produced >= 2 clusters)
+  D8: Anisotropic Blobs          +0.3489   (10/10 seeds produced >= 2 clusters)
+  D9: Variable-Density Blobs     +0.6799   (10/10 seeds produced >= 2 clusters)
+  D4: UCI Wine                   +0.3988   (1/1 seeds produced >= 2 clusters)
+  D5: Breast Cancer              N/A (fewer than two clusters found)
+  D10: Ecoli                     +0.4550   (1/1 seeds produced >= 2 clusters)
+  D11: Dermatology               +0.4005   (1/1 seeds produced >= 2 clusters)
+  D12: Pima Diabetes             +0.1360   (1/1 seeds produced >= 2 clusters)
+  D13: Heart Disease             +0.0241   (1/1 seeds produced >= 2 clusters)
+  D14: German Credit             +0.0554   (1/1 seeds produced >= 2 clusters)

@@ -1,0 +1,115 @@
+==============================================================================
+establishes : the 14-dataset ARI table
+command     : python examples/run_multiseed.py
+commit      : 0a1f7b8   (0a1f7b8-dirty)
+captured    : 2026-09-10 11:46:57
+exit code   : 0
+==============================================================================
+
+Loading real datasets...
+  [OK] D10: Ecoli loaded
+  [OK] D11: Dermatology loaded
+  [OK] D12: Pima Diabetes loaded
+  [OK] D13: Heart Disease loaded
+  [OK] D14: German Credit loaded
+
+Running synthetic datasets (10 seeds each — data + model vary)...
+  ... seed 5/10 done
+  ... seed 10/10 done
+
+Running real datasets (10 model seeds, fixed data)...
+  [done] D4: UCI Wine
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+  [done] D5: Breast Cancer
+  [done] D10: Ecoli
+  [done] D11: Dermatology
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+  [done] D12: Pima Diabetes
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+Warning: only 1 unique cluster(s) found — silhouette and Davies-Bouldin cannot be computed.
+  [done] D13: Heart Disease
+  [done] D14: German Credit
+
+
+==========================================================================================
+  MEAN ARI ACROSS 10 SEEDS
+  Synthetic D1-D9: mean over 10 different dataset instances (data seed = model seed)
+  Real D4,D5,D10-D14: fixed data, mean over 10 model initialization seeds
+==========================================================================================
+Dataset                               MAGIC  K-means      GMM   HDBSCAN   MAGIC-KM   MAGIC-GMM
+------------------------------------------------------------------------------------------
+
+  mean +/- std per dataset (same runs as the table above)
+------------------------------------------------------------------------------------------
+D1: Separated Gaussians        0.999+/-0.003    0.999+/-0.003    0.999+/-0.003    1.000+/-0.001   
+D2: Unequal Density            0.869+/-0.023    0.678+/-0.025    0.879+/-0.025    0.004+/-0.245   
+D3: Crescents                  0.474+/-0.024    0.251+/-0.015    0.490+/-0.019    0.989+/-0.010   
+D4: UCI Wine                   0.899+/-0.005    0.899+/-0.005    0.889+/-0.016    0.233+/-0.000   
+D5: Breast Cancer              0.727+/-0.003    0.660+/-0.008    0.772+/-0.003    0.000+/-0.000   
+D6: Two Moons                  0.471+/-0.012    0.251+/-0.010    0.506+/-0.011    1.000+/-0.000   
+D7: Concentric Circles         -0.002+/-0.000   -0.002+/-0.000   -0.001+/-0.000   1.000+/-0.000   
+D8: Anisotropic Blobs          0.813+/-0.219    0.732+/-0.256    0.853+/-0.209    0.768+/-0.239   
+D9: Variable-Density Blobs     0.966+/-0.008    0.898+/-0.019    0.967+/-0.009    0.900+/-0.042   
+D10: Ecoli                     0.642+/-0.002    0.505+/-0.011    0.649+/-0.010    0.038+/-0.000   
+D11: Dermatology               0.710+/-0.056    0.726+/-0.059    0.729+/-0.049    0.241+/-0.000   
+D12: Pima Diabetes             0.105+/-0.002    0.115+/-0.001    0.058+/-0.027    0.000+/-0.000   
+D13: Heart Disease             0.199+/-0.062    0.400+/-0.003    0.188+/-0.099    0.000+/-0.000   
+D14: German Credit             -0.029+/-0.003   -0.000+/-0.000   -0.019+/-0.004   0.003+/-0.000   
+------------------------------------------------------------------------------------------
+
+D1: Separated Gaussians               0.9990    0.9990    0.9990   *0.9995    +0.0000     +0.0000
+D2: Unequal Density                   0.8685    0.6782   *0.8786    0.0041    +0.1903     -0.0101
+D3: Crescents                         0.4737    0.2509    0.4903   *0.9886    +0.2229     -0.0166
+D4: UCI Wine                         *0.8992   *0.8992    0.8889    0.2329    +0.0000     +0.0104
+D5: Breast Cancer                     0.7274    0.6605   *0.7715    0.0000    +0.0669     -0.0442
+D6: Two Moons                         0.4707    0.2512    0.5057   *1.0000    +0.2195     -0.0350
+D7: Concentric Circles               -0.0015   -0.0016   -0.0014   *1.0000    +0.0000     -0.0002
+D8: Anisotropic Blobs                 0.8129    0.7325   *0.8531    0.7678    +0.0804     -0.0402
+D9: Variable-Density Blobs            0.9659    0.8982   *0.9673    0.8996    +0.0677     -0.0014
+D10: Ecoli                            0.6418    0.5049   *0.6487    0.0381    +0.1370     -0.0068
+D11: Dermatology                      0.7103    0.7256   *0.7295    0.2407    -0.0153     -0.0192
+D12: Pima Diabetes                    0.1053   *0.1147    0.0579    0.0000    -0.0094     +0.0474
+D13: Heart Disease                    0.1987   *0.4004    0.1879    0.0000    -0.2016     +0.0108
+D14: German Credit                   -0.0287   -0.0002   -0.0185   *0.0026    -0.0286     -0.0102
+
+
+==========================================================================================
+  ABLATION: MEAN ARI ACROSS 10 SEEDS
+==========================================================================================
+Dataset                                Full  -Density  -Centroid  Gauss-only
+------------------------------------------------------------------------------------------
+D2: Unequal Density                  0.8685   -0.0018    -0.0122     -0.0290
+D3: Crescents                        0.4737   +0.0006    +0.0245     +0.0209
+D4: UCI Wine                         0.8992   +0.0000    -0.0017     +0.0000
+D5: Breast Cancer                    0.7274   +0.0073    +0.0024     +0.0110
+D10: Ecoli                           0.6418   +0.0032    +0.0000     +0.0032
+D11: Dermatology                     0.7103   -0.0006    +0.0000     -0.0006
+D12: Pima Diabetes                   0.1053   -0.0259    -0.0072     -0.0338
+D13: Heart Disease                   0.1987   +0.0008    +0.0000     +0.1566
+D14: German Credit                  -0.0287   +0.0014    +0.0009     +0.0012
