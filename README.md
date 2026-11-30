@@ -25,8 +25,10 @@ ARI 0.004; MAGIC scores 0.869.
 
 The paper is equally clear about where this does not win. Across fourteen datasets MAGIC is
 ahead of K-means on seven, tied on three and behind on four, and behind a Gaussian mixture on
-ten, though by a median of 0.013 ARI. On concentric circles all three affinities are blind to
-radial topology and every one of them fails. Those numbers are in Table 2 and are checked here.
+ten, though by a median of 0.013 ARI. On concentric circles MAGIC's three affinities are all
+functions of distance to a centroid or fit to one ellipsoid, and both clusters there share a
+centroid, so MAGIC, K-means and the Gaussian mixture all score about zero while HDBSCAN
+recovers the structure exactly. Those numbers are in Table 2 and are checked here.
 
 ## Contents
 
@@ -39,14 +41,15 @@ radial topology and every one of them fails. Those numbers are in Table 2 and ar
 
 ## What is in this repository
 
-Two things: the **frozen outputs** of the runs the paper reports, each carrying the command,
-the commit and the environment that produced it in its header, and a **verification script**
+Two things: the **frozen outputs** of the runs the paper reports, four of the five carrying
+the command, the commit and the environment that produced them in their header, with
+`hdbscan_mcs_provenance.txt` carrying its sweep description instead, and a **verification script**
 that reads those outputs and asserts every number printed in the camera-ready matches.
 
 The measurement scripts that produced the outputs are in `runners/`, so the method of
 measurement is on the record. The clustering implementation itself is not published here; the
-algorithm is specified in full by Equations 1 to 3 and the fusion and weight-update rules in
-Section 3 of the paper.
+algorithm is specified in full by Equations 1 and 2 together with the centroid, fusion
+and weight-update rules in Section 3 of the paper.
 
 ## Reproducing the paper's numbers
 
@@ -74,7 +77,6 @@ printed page.
 | `runners/verify_429_claim.py` | `results/hdbscan_noise_d2.txt` | how much of the sparse cluster HDBSCAN discards on D2, per seed |
 | `runners/hdbscan_mcs_provenance.py` | `results/hdbscan_mcs_provenance.txt` | whether the chosen `min_cluster_size` values favour HDBSCAN, swept 5 to 30 |
 | `runners/deployment_envelope_timing.py` | `results/deployment_envelope.txt` | convergence time across n = 500–2000 and d = 10–30 |
-| `runners/run_ablation.py` | the per-affinity contribution | removing each affinity in turn |
 
 **These runners import the clustering library, which is not in this repository, so they will
 not execute here.** They are included because the paper's claims depend on how each number was
