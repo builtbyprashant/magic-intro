@@ -21,7 +21,8 @@ MAGIC fuses three affinities, a Gaussian fit, a density compatibility judged aga
 cluster's **own** density profile, and centroid proximity, under weights that adapt across
 iterations. On the benchmark built for exactly that failure, a tight cluster of 400 points
 beside a loose cluster of 100, HDBSCAN discards a mean 94.5% of the sparse cluster and scores
-ARI 0.004; MAGIC scores 0.869.
+ARI 0.004; MAGIC scores 0.869. A Gaussian mixture handles that row too, at 0.879, so the
+advantage there is over the density-connectivity methods, not over every baseline.
 
 The paper is equally clear about where this does not win. Across fourteen datasets MAGIC is
 ahead of K-means on seven, tied on three and behind on four, and behind a Gaussian mixture on
@@ -89,7 +90,7 @@ they produced are complete, and the verification script works entirely from thos
 magic-intro/
 ├── reproduce_paper_numbers.py   one command, 174 assertions against the camera-ready
 ├── PAPER_NUMBERS.md             every paper number mapped to its source and arithmetic
-├── results/                     the frozen outputs, each with its own command and commit header
+├── results/                     the frozen outputs, four of them with a command and commit header
 │   ├── multiseed_14datasets.txt     the fourteen-dataset table, ten seeds, and the ablation
 │   ├── baselines_dbscan.txt         DBSCAN under the stated heuristic
 │   ├── hdbscan_noise_d2.txt         HDBSCAN's noise fraction on D2, per seed
@@ -105,9 +106,11 @@ The paper is a four-page introduction to the method, not a full evaluation. What
 establish is stated in it and is worth repeating here.
 
 MAGIC does not beat the baselines overall. A Gaussian mixture leads on ten of fourteen
-datasets. The case for the method rests on the mixed-density regime, on the architecture's
-ability to absorb complementary affinities, and on the weights being available without labels,
-not on average accuracy.
+datasets, D2 among them, though where it leads its margin has median 0.013 ARI. The case
+for the method does not rest on accuracy, nor on the mixed-density regime alone: it rests on
+an architecture that weights structurally heterogeneous affinities, which admits a connectivity
+term no single-distribution model can represent, and on those weights being an output
+available without labels at inference.
 
 Concentric circles are a hard wall: all three affinities are functions of distance to a centroid
 or fit to one ellipsoid, and both clusters there share a centroid.
